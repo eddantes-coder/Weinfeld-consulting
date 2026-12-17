@@ -173,6 +173,13 @@
     .ku-step-title { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
     .ku-step-desc { font-size: 13px; color: var(--gray); line-height: 1.65; flex: 1; }
     .ku-who { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; margin-top: 18px; padding-top: 12px; border-top: 0.5px solid var(--border); }
+    .ku-fields-wrap { margin-top: 28px; }
+    .ku-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5px; background: var(--border); border: 0.5px solid var(--border); }
+    .ku-field { background: var(--white); padding: 22px 24px; }
+    .ku-field-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .ku-field-desc { font-size: 12px; color: var(--gray); line-height: 1.65; }
+    .ku-field-ref { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; margin-top: 10px; }
+    .ku-note { font-size: 12px; color: var(--gray); margin-top: 12px; }
     .ku-case { margin-top: 28px; background: var(--black); color: var(--white); padding: 32px 40px; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: end; }
     .ku-case-title { font-size: 18px; font-weight: 500; margin: 10px 0; }
     .ku-case p { font-size: 13px; color: #ccc; line-height: 1.75; max-width: 600px; }
@@ -183,11 +190,11 @@
     .ku-link { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--black); text-decoration: none; border-bottom: 0.5px solid var(--black); padding-bottom: 2px; }
     .ku-case .ku-link { color: var(--white); border-color: var(--white); display: inline-block; margin-top: 18px; }
     @media (max-width: 1100px) and (min-width: 769px) {
-      .ku-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ku-steps, .ku-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 768px) {
       .ku { padding: 40px 24px; }
-      .ku-steps, .ku-exec { grid-template-columns: 1fr; }
+      .ku-steps, .ku-exec, .ku-fields { grid-template-columns: 1fr; }
       .ku-exec { gap: 12px; }
       .ku-case { grid-template-columns: 1fr; padding: 28px 24px; gap: 20px; }
     }
@@ -326,6 +333,29 @@
     <div><div class="ku-step-num">05 · Execution · optional</div><div class="ku-step-title">Umsetzen und betreiben</div></div>
     <div class="ku-step-desc">Für die Go-Fälle entwickelt und betreibt Big Picture, ein Berliner Team für KI-Agenten, die Lösung. Ich steuere zwischen Fachbereich, IT und Umsetzungsteam bis zum Go-live.</div>
     <div class="ku-who">Big Picture · Weinfeld-Consulting</div>
+  </div>
+  <div class="ku-fields-wrap">
+    <div class="section-label">Typische Einsatzfelder für KI-Agenten</div>
+    <div class="ku-fields">
+      <div class="ku-field">
+        <div class="ku-field-title">Rechnungseingang</div>
+        <div class="ku-field-desc">Rechnungen aus E-Mail und Lieferantenportal erfassen, gegen Bestellung und Wareneingang abgleichen (3-Way-Match) und nach Ihren Regeln zur Zahlung freigeben.</div>
+      </div>
+      <div class="ku-field">
+        <div class="ku-field-title">Dokumentenmanagement</div>
+        <div class="ku-field-desc">Unstrukturierte Dokumente auslesen, klassifizieren, auf Vollständigkeit prüfen und an die richtigen Systeme übergeben.</div>
+      </div>
+      <div class="ku-field">
+        <div class="ku-field-title">Support und Tickets</div>
+        <div class="ku-field-desc">Anfragen aus E-Mail und Portal als Ticket anlegen, qualifizieren, dem richtigen Team zuordnen und Erstantworten aus der Wissensbasis geben.</div>
+      </div>
+      <div class="ku-field">
+        <div class="ku-field-title">Schadensmanagement</div>
+        <div class="ku-field-desc">Schadensfälle von der ersten E-Mail bis zum Abschluss bearbeiten, inklusive Rückfragen und Nachverfolgung.</div>
+        <div class="ku-field-ref">Referenz: FIEGE</div>
+      </div>
+    </div>
+    <p class="ku-note">Überall gilt: Ist sich der Agent nicht sicher, entscheidet ein Mensch. Klärfälle landen gezielt beim Team.</p>
   </div>
   <div class="ku-case">
     <div>
