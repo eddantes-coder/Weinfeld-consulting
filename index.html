@@ -164,9 +164,11 @@
     .ku-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; }
     .ku-title { font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 18px; }
     .ku-lead { font-size: 15px; line-height: 1.7; color: #555; max-width: 680px; margin-bottom: 32px; }
-    .ku-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5px; background: var(--border); border: 0.5px solid var(--border); }
+    .ku-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5px; background: var(--border); border: 0.5px solid var(--border); }
     .ku-step { background: var(--white); padding: 28px 28px 24px; display: flex; flex-direction: column; }
-    .ku-step.partner { background: var(--light); }
+    .ku-exec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 24px; align-items: center; background: var(--light); border: 0.5px solid var(--border); border-top: none; padding: 24px 28px; }
+    .ku-exec .ku-step-num, .ku-exec .ku-step-title { margin-bottom: 4px; }
+    .ku-exec .ku-who { margin: 0; padding: 0; border: none; white-space: nowrap; }
     .ku-step-num { font-size: 10px; color: #aaa; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
     .ku-step-title { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
     .ku-step-desc { font-size: 13px; color: var(--gray); line-height: 1.65; flex: 1; }
@@ -180,9 +182,13 @@
     .ku-actions { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-top: 28px; }
     .ku-link { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--black); text-decoration: none; border-bottom: 0.5px solid var(--black); padding-bottom: 2px; }
     .ku-case .ku-link { color: var(--white); border-color: var(--white); display: inline-block; margin-top: 18px; }
+    @media (max-width: 1100px) and (min-width: 769px) {
+      .ku-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 768px) {
       .ku { padding: 40px 24px; }
-      .ku-steps { grid-template-columns: 1fr; }
+      .ku-steps, .ku-exec { grid-template-columns: 1fr; }
+      .ku-exec { gap: 12px; }
       .ku-case { grid-template-columns: 1fr; padding: 28px 24px; gap: 20px; }
     }
     #legal summary::-webkit-details-marker { display: none; }
@@ -197,7 +203,7 @@
   <ul class="nav-links">
     <li><a href="#services">Leistungen</a></li>
     <li><a href="#angebot">KI-Governance-Check</a></li>
-    <li><a href="#ki-umsetzung">KI-Umsetzung</a></li>
+    <li><a href="#ki-umsetzung">KI-Use-Case-Check</a></li>
     <li><a href="#refs">Referenzen</a></li>
     <li><a href="#about">Über mich</a></li>
     <li><a href="#contact" class="nav-cta">Kontakt</a></li>
@@ -283,47 +289,58 @@
 
 <section class="ku" id="ki-umsetzung">
   <div class="ku-head">
-    <div class="section-label" style="margin-bottom:0;">KI-Umsetzung · Neu</div>
-    <div class="section-label" style="margin-bottom:0;">In Kooperation mit Big Picture</div>
+    <div class="section-label" style="margin-bottom:0;">KI-Use-Case-Check · Neu</div>
+    <div class="section-label" style="margin-bottom:0;">Umsetzung in Kooperation mit Big Picture</div>
   </div>
-  <h2 class="ku-title">Vom Use Case zum laufenden KI-Agenten.</h2>
+  <h2 class="ku-title">Erst verstehen, dann automatisieren.</h2>
   <p class="ku-lead">
-    KI-Vorhaben scheitern selten an der Technik, sondern an unklaren Daten und falsch gewählten Use Cases. Beides kläre ich vorab. Für die Umsetzung arbeite ich mit Big Picture zusammen, einem Berliner Team, das KI-Agenten bis in den Produktivbetrieb bringt. Sie erhalten Beratung und Umsetzung aus einer Hand.
+    Bevor Sie in KI investieren, sollte klar sein, ob sie in Ihrem Prozess machbar ist und ob sie sich lohnt. Dafür schaue ich mir an, was wo im Prozess passiert, welche Daten jeder Schritt braucht und ob sich Systeme und Daten so verbinden lassen, dass ein KI-Agent übernehmen kann. Das Ergebnis ist eine klare Entscheidung je Use Case.
   </p>
   <div class="ku-steps">
     <div class="ku-step">
-      <div class="ku-step-num">01 · Daten</div>
-      <div class="ku-step-title">Datenbasis prüfen</div>
-      <div class="ku-step-desc">Welche Daten gibt es, in welcher Qualität, und wem gehören sie? Eine ehrliche Bestandsaufnahme statt Annahmen.</div>
+      <div class="ku-step-num">01 · Prozess</div>
+      <div class="ku-step-title">Abläufe verstehen</div>
+      <div class="ku-step-desc">Was passiert wo, wer macht was, in welchen Systemen und wie lange? Aufnahme des Ist-Prozesses inklusive messbarer Ausgangswerte.</div>
       <div class="ku-who">Weinfeld-Consulting</div>
     </div>
     <div class="ku-step">
-      <div class="ku-step-num">02 · Validierung</div>
-      <div class="ku-step-title">Use Cases validieren</div>
-      <div class="ku-step-desc">Nutzen, Machbarkeit und Risiko je Use Case bewerten, inklusive EU AI Act und revDSG. Am Ende steht eine klare Go/No-Go-Entscheidung.</div>
+      <div class="ku-step-num">02 · Daten</div>
+      <div class="ku-step-title">Datenbedarf je Schritt</div>
+      <div class="ku-step-desc">Welche Daten braucht jeder Prozessschritt? Sind sie vorhanden, vollständig und zugänglich, oder fehlen sie?</div>
       <div class="ku-who">Weinfeld-Consulting</div>
     </div>
-    <div class="ku-step partner">
-      <div class="ku-step-num">03 · Execution</div>
-      <div class="ku-step-title">Umsetzen und betreiben</div>
-      <div class="ku-step-desc">Big Picture entwickelt und betreibt den KI-Agenten. Ich steuere zwischen Fachbereich, IT und Umsetzungsteam bis zum Go-live.</div>
-      <div class="ku-who">Big Picture · Weinfeld-Consulting</div>
+    <div class="ku-step">
+      <div class="ku-step-num">03 · Orchestrierung</div>
+      <div class="ku-step-title">Machbarkeit prüfen</div>
+      <div class="ku-step-desc">Lassen sich Systeme, Daten und Schnittstellen so verbinden, dass ein Agent arbeiten kann? Wo bleibt die Entscheidung beim Menschen, auch mit Blick auf EU AI Act und revDSG?</div>
+      <div class="ku-who">Weinfeld-Consulting</div>
     </div>
+    <div class="ku-step">
+      <div class="ku-step-num">04 · Entscheidung</div>
+      <div class="ku-step-title">Nutzen und Go/No-Go</div>
+      <div class="ku-step-desc">Zielwert und Schutzwerte je Use Case, ein belastbarer Business Case und eine klare Empfehlung. Ein No-Go ist ein gültiges Ergebnis.</div>
+      <div class="ku-who">Weinfeld-Consulting</div>
+    </div>
+  </div>
+  <div class="ku-exec">
+    <div><div class="ku-step-num">05 · Execution · optional</div><div class="ku-step-title">Umsetzen und betreiben</div></div>
+    <div class="ku-step-desc">Für die Go-Fälle entwickelt und betreibt Big Picture, ein Berliner Team für KI-Agenten, die Lösung. Ich steuere zwischen Fachbereich, IT und Umsetzungsteam bis zum Go-live.</div>
+    <div class="ku-who">Big Picture · Weinfeld-Consulting</div>
   </div>
   <div class="ku-case">
     <div>
       <div class="section-label" style="margin-bottom:0;color:#888;">Referenz aus der Umsetzung · Big Picture</div>
       <div class="ku-case-title">FIEGE: Autonomer KI-Agent im Schadensmanagement</div>
-      <p>Für den Logistikdienstleister FIEGE hat Big Picture einen KI-Agenten entwickelt, der Schadensfälle von der ersten E-Mail bis zum Abschluss bearbeitet. Er sortiert Fälle, holt fehlende Informationen ein und beantwortet Rückfragen. Komplexe Fälle gehen gezielt an das Team.</p>
+      <p>Für den Logistikdienstleister FIEGE hat Big Picture einen KI-Agenten entwickelt, der Schadensfälle von der ersten E-Mail bis zum Abschluss bearbeitet. Er sortiert Fälle, holt fehlende Informationen ein und beantwortet Rückfragen. Dabei arbeitet er mit denselben Systemen und Daten wie das Team, komplexe Fälle gehen gezielt an Mitarbeitende.</p>
       <a class="ku-link" href="https://big-picture.com/portfolio/fiege.html" target="_blank" rel="noopener">Case bei Big Picture ansehen →</a>
     </div>
     <div class="ku-figs">
-      <div class="ku-fig"><b>70–90 %</b><span>der Fälle automatisiert bearbeitet</span></div>
-      <div class="ku-fig"><b>DSGVO</b><span>konform, Hosting in Deutschland</span></div>
+      <div class="ku-fig"><b>70–90 %</b><span>Automatisierungsgrad laut Big Picture</span></div>
+      <div class="ku-fig"><b>End-to-end</b><span>von der ersten E-Mail bis zum Abschluss</span></div>
     </div>
   </div>
   <div class="ku-actions">
-    <a href="mailto:edmond@weinfeld-consulting.ch?subject=KI-Use-Case" class="contact-btn">Use Case besprechen →</a>
+    <a href="mailto:edmond@weinfeld-consulting.ch?subject=KI-Use-Case-Check" class="contact-btn">Use Case besprechen →</a>
     <a class="ku-link" href="https://big-picture.com" target="_blank" rel="noopener">Über Big Picture</a>
   </div>
 </section>
