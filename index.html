@@ -43,9 +43,7 @@
   }
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;900&display=swap" rel="stylesheet">
+  <link href="/assets/fonts/inter.css" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root { --black: #000; --white: #fff; --gray: #888; --light: #f5f5f3; --border: rgba(0,0,0,0.1); }
@@ -64,6 +62,7 @@
     .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
     .nav-links a { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--gray); transition: color 0.2s; }
     .nav-links a:hover { color: var(--black); }
+    .nav-toggle { display: none; }
     .nav-cta { padding: 8px 18px; background: var(--black); color: var(--white) !important; letter-spacing: 0.08em; }
 
     /* HERO */
@@ -82,8 +81,8 @@
     }
     .hero-photo { display: none; }
     .hero-eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gray); margin-bottom: 20px; opacity: 0; }
-    .hero-tagline { font-size: clamp(36px, 5vw, 56px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.0; overflow: hidden; }
-    .hero-tagline span { display: block; transform: translateY(110%); }
+    .hero-tagline { font-size: clamp(36px, 5vw, 56px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.0; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; }
+    .hero-tagline span { display: block; transform: translateY(130%); }
     .hero-sub { font-size: 14px; color: var(--gray); line-height: 1.7; margin-top: 24px; max-width: 380px; opacity: 0; }
     .hero-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 28px; opacity: 0; }
     .hero-tag { font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; padding: 5px 11px; border: 0.5px solid rgba(0,0,0,0.2); color: var(--gray); }
@@ -145,8 +144,13 @@
     .footer-links a:hover { color: var(--black); }
 
     @media (max-width: 768px) {
+      html { scroll-padding-top: 24px; }
       nav { padding: 16px 24px; }
-      .nav-links { display: none; }
+      .nav-toggle { display: block; background: none; border: none; font: inherit; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--black); cursor: pointer; padding: 14px 24px; margin: -14px -24px; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--white); border-bottom: 0.5px solid var(--border); padding: 4px 24px 24px; }
+      nav.open .nav-links { display: flex; }
+      .nav-links a { display: block; font-size: 12px; color: var(--black); padding: 16px 0; border-bottom: 0.5px solid var(--border); }
+      .nav-links a.nav-cta { margin-top: 20px; padding: 14px 18px; text-align: center; border: none; }
       .hero { grid-template-columns: 1fr; }
       .hero-right { height: 50vh; }
       .hero-left { padding: 40px 24px; }
@@ -202,12 +206,14 @@
     #legal summary::marker { content: ""; }
     #legal summary:hover { color: var(--black); }
   </style>
+<noscript><style>#nav, .hero-eyebrow, .hero-sub, .hero-tags, .stat, .service { opacity: 1 !important; transform: none !important; } .hero-tagline span { transform: none !important; }</style></noscript>
 </head>
 <body>
 
 <nav id="nav">
   <a href="/" class="nav-logo">Weinfeld-Consulting</a>
-  <ul class="nav-links">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menü</button>
+  <ul class="nav-links" id="nav-links">
     <li><a href="#services">Leistungen</a></li>
     <li><a href="#angebot">KI-Governance-Check</a></li>
     <li><a href="#ki-umsetzung">KI-Use-Case-Check</a></li>
@@ -567,7 +573,7 @@
         <div style="font-size:11px;font-weight:500;margin-bottom:8px;">Datenschutz</div>
         <p style="font-size:10px;color:var(--gray);line-height:1.65;">
           Massgeblich ist das revidierte Schweizer Datenschutzgesetz (revDSG). Diese Website erhebt keine Daten über Formulare und setzt keine Tracking-Cookies. Bei Kontaktaufnahme per E-Mail werden Ihre Angaben ausschliesslich zur Bearbeitung Ihrer Anfrage verwendet und nicht an Dritte weitergegeben.<br><br>
-          Externe Dienste: Das Hosting erfolgt über GitHub Pages, Schriftarten werden über Google Fonts geladen. Dabei wird technisch bedingt Ihre IP-Adresse an diese Anbieter (mit Serverstandort teils ausserhalb der Schweiz) übermittelt.<br><br>
+          Externe Dienste: Das Hosting erfolgt über GitHub Pages. Dabei wird technisch bedingt Ihre IP-Adresse an diesen Anbieter (mit Serverstandort teils ausserhalb der Schweiz) übermittelt. Schriftarten und Skripte sind lokal eingebunden, dafür werden keine Daten an weitere Anbieter übertragen.<br><br>
           Verantwortlich: Edmond Weinfeld, Weinfeld-Consulting. Bei Bezug zu Personen in der EU gilt ergänzend die DSGVO.
         </p>
       </div>
@@ -585,8 +591,23 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+// Mobile menu
+(function(){
+  const nav = document.getElementById('nav');
+  const btn = nav.querySelector('.nav-toggle');
+  function set(open){
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Schliessen' : 'Menü';
+  }
+  btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') set(false); });
+})();
+</script>
+<script src="/assets/js/gsap.min.js"></script>
+<script src="/assets/js/ScrollTrigger.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 
